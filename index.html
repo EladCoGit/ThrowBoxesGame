@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Box Drop Battle</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+        #gameCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        #menuScreen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(30, 30, 30, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+        #menuScreen.hidden {
+            display: none;
+        }
+        #menuScreen h1 {
+            color: white;
+            font-size: 48px;
+            margin-bottom: 50px;
+        }
+        .menu-button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 24px;
+            margin: 15px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        .menu-button:hover {
+            background: #45a049;
+        }
+        #scoreBoard {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            font-size: 24px;
+            z-index: 5;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px 20px;
+            border-radius: 8px;
+        }
+        #scoreBoard.hidden {
+            display: none;
+        }
+    </style>
+    <script src="https://cdn.babylonjs.com/babylon.js"></script>
+</head>
+<body>
+    <div id="menuScreen">
+        <h1>BOX DROP BATTLE</h1>
+        <p style="color: white; margin-bottom: 20px;">
+            Player 1: A/D = Move, W = Jump, S = Drop Down, E = Pickup, Q = Throw<br>
+            Player 2: 4/6 = Move, 8 = Jump, 2 = Drop Down, 0 = Pickup, 5 = Throw (Numpad)
+        </p>
+        <button class="menu-button" id="singlePlayerBtn">Single Player</button>
+        <button class="menu-button" id="twoPlayersBtn">Two Players</button>
+    </div>
+    
+    <div id="scoreBoard" class="hidden">
+        <div><span id="player1Score">Player 1: 0</span></div>
+        <div style="margin-top: 10px;"><span id="player2Score">Player 2: 0</span></div>
+    </div>
+    
+    <canvas id="gameCanvas"></canvas>
+    
+    <script src="game.js"></script>
+</body>
+</html>
